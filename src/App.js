@@ -43,8 +43,131 @@ export default function App() {
     }
   }
 
+  async function getBrands() {
+    try {
+      const response = await fetch("http://localhost:3333/brands");
 
+      if (!response.ok) {
+        throw new Error("Internal error");
+      }
 
+      const data = await response.json();
+
+      if (data.length > 0) {
+        setBrands(data);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+  async function getProducts() {
+    try {
+      const response = await fetch("http://localhost:3333/products");
+
+      if (!response.ok) {
+        throw new Error("Internal error");
+      }
+
+      const data = await response.json();
+
+      if (data.length > 0) {
+        setProducts(data);
+      }
+    } catch (error) {
+      console.log("Error", error);
+    }
+  }
+
+  async function addProduct() {
+    try {
+      if (!validateForm()) {
+        throw new Error("Fill in all the form fields to register a product.");
+      }
+
+      let data = {
+        section: selectedSection,
+        brand: selectedBrand,
+        brandLogo: brands.filter(brand => brand.id === selectedBrand)[0].logo,
+        name: name,
+        price: price,
+        isNew: isNew,
+      };
+
+      const response = await fetch("http://localhost:3333/products", {
+        method: "POST",
+        body: JSON.stringify(data),
+        headers: { "Content-Type": "application/json" },
+      });
+
+      if (!response.ok) {
+        throw new Error("Internal error");
+      }
+
+      setProducts([
+        ...products,
+        {
+          section: selectedSection,
+          brand: selectedBrand,
+          brandLogo: brands.filter(brand => brand.id === selectedBrand)[0].logo,
+          name: name,
+          price: price,
+          isNew: isNew,
+        },
+      ]);
+
+      Swal.fire({
+        icon: "success",
+        title: "Success",
+        text: "A new product has been successfully registered.",
+      });
+
+      clearForm();
+    } catch (error) {
+      Swal.fire({
+        icon: "error",
+        title: "Oopss...",
+        text: error.message,
+      });
+    }
+  }
+
+  const onChangeName = event => {
+    setName(event.target.value);
+  };
+
+  const onChangePrice = event => {
+    setPrice(event.target.value);
+  };
+
+  const onChangeSection = event => {
+    setSelectedSection(event.target.value);
+  };
+
+  const onChangeBrand = event => {
+    setSelectedBrand(event.target.value);
+  };
+
+  const checkIsNew = () => {
+    setIsNew(!isNew);
+  };
+
+  const validateForm = () => {
+    if (!name || !price || !selectedBrand || !selectedSection) {
+      return false;
+    }
+
+    return true;
+  };
+
+  const clearForm = () => {
+    setName("");
+    setPrice("");
+    setIsNew(false);
+    setSelectedBrand("");
+    setSelectedSection("");
+  };
+  
   return (
     <>
       <header className="w-full h-[120px] flex flex-col justify-center bg-blue-600 shadow-md">
