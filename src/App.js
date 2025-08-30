@@ -8,6 +8,42 @@ import Swal from "sweetalert2";
 
 export default function App() {
 
+  const [name, setName] = useState("");
+  const [price, setPrice] = useState("");
+  const [isNew, setIsNew] = useState(false);
+
+  const [sections, setSections] = useState([]);
+  const [brands, setBrands] = useState([]);
+  const [products, setProducts] = useState([]);
+
+  const [selectedSection, setSelectedSection] = useState("");
+  const [selectedBrand, setSelectedBrand] = useState("");
+
+  useEffect(() => {
+    getSections();
+    getBrands();
+    getProducts();
+  }, []);
+
+  async function getSections() {
+    try {
+      const response = await fetch("http://localhost:3333/sections");
+
+      if (!response.ok) {
+        throw new Error("Internal error");
+      }
+
+      const data = await response.json();
+
+      if (data.length > 0) {
+        setSections(data);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+
 
   return (
     <>
