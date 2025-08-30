@@ -27,7 +27,7 @@ export default function App() {
 
   async function getSections() {
     try {
-      const response = await fetch("http://localhost:3333/sections");
+      const response = await fetch("/sections");
 
       if (!response.ok) {
         throw new Error("Internal error");
@@ -45,7 +45,7 @@ export default function App() {
 
   async function getBrands() {
     try {
-      const response = await fetch("http://localhost:3333/brands");
+      const response = await fetch("/brands");
 
       if (!response.ok) {
         throw new Error("Internal error");
@@ -63,7 +63,7 @@ export default function App() {
 
   async function getProducts() {
     try {
-      const response = await fetch("http://localhost:3333/products");
+      const response = await fetch("/products");
 
       if (!response.ok) {
         throw new Error("Internal error");
@@ -88,13 +88,13 @@ export default function App() {
       let data = {
         section: selectedSection,
         brand: selectedBrand,
-        brandLogo: brands.filter(brand => brand.id === selectedBrand)[0].logo,
+        brandLogo: brands.find(brand => brand.id === selectedBrand)?.logo || "",
         name: name,
         price: price,
         isNew: isNew,
       };
 
-      const response = await fetch("http://localhost:3333/products", {
+      const response = await fetch("/products", {
         method: "POST",
         body: JSON.stringify(data),
         headers: { "Content-Type": "application/json" },
@@ -104,16 +104,11 @@ export default function App() {
         throw new Error("Internal error");
       }
 
+      const newProduct = await response.json();
+
       setProducts([
         ...products,
-        {
-          section: selectedSection,
-          brand: selectedBrand,
-          brandLogo: brands.filter(brand => brand.id === selectedBrand)[0].logo,
-          name: name,
-          price: price,
-          isNew: isNew,
-        },
+        newProduct
       ]);
 
       Swal.fire({
@@ -182,7 +177,7 @@ export default function App() {
             <h2 className="text-[28px] text-orange-500 text-center font-semibold uppercase tracking-[2px] mb-6">
               insert new product
             </h2>
-            <form className="flex flex-col items-center gap-y-[22px]">
+            <form className="flex flex-col items-center gap-y-[22px]" onSubmit={e => e.preventDefault()}>
               <Input
                 id="name"
                 name="name"
