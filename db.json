@@ -49,23 +49,5 @@
     }
   ],
   "products": [
-    {
-      "id": "1b1f",
-      "section": "0",
-      "brand": "0",
-      "brandLogo": "assets/images/asus-logo.png",
-      "name": "teste",
-      "price": "123123",
-      "isNew": false
-    },
-    {
-      "id": "7f1b",
-      "section": "1",
-      "brand": "0",
-      "brandLogo": "assets/images/asus-logo.png",
-      "name": "teste1",
-      "price": "123123",
-      "isNew": false
-    }
   ]
 }
