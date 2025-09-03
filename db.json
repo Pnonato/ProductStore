@@ -2,15 +2,15 @@
   "sections": [
     {
       "id": "0",
-      "name": "Computadores"
+      "name": "Computers"
     },
     {
       "id": "1",
-      "name": "Acessórios"
+      "name": "Accessories"
     },
     {
       "id": "2",
-      "name": "Impressoras"
+      "name": "Printers"
     },
     {
       "id": "3",
@@ -49,5 +49,6 @@
     }
   ],
   "products": [
+    
   ]
 }
