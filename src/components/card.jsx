@@ -2,7 +2,7 @@ export default function Card({
   brandLogo = "assets/images/asus-logo.png",
   name = "Nome",
   price = "300.00",
-  isNew = true,
+  condition = "new",
 }) {
   return (
     <div className="w-[400px] h-[320px] flex flex-col rounded-md shadow">
@@ -14,7 +14,7 @@ export default function Card({
       <div className="flex flex-col mt-[40px] gap-y-[5px]">
         <p className="text-[22px] text-center">{name}</p>
         <p className="text-[22px] text-center">$ {price}</p>
-        <p className="text-[22px] text-center">{isNew ? "Novo" : "Usado"}</p>
+        <p className="text-[22px] text-center">{condition === "new" ? "Novo" : "Usado"}</p>
       </div>
     </div>
   );

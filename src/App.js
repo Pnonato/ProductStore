@@ -10,7 +10,7 @@ export default function App() {
 
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
-  const [isNew, setIsNew] = useState(false);
+  const [condition, setCondition] = useState("");
 
   const [sections, setSections] = useState([]);
   const [brands, setBrands] = useState([]);
@@ -91,7 +91,7 @@ export default function App() {
         brandLogo: brands.find(brand => brand.id === selectedBrand)?.logo || "",
         name: name,
         price: price,
-        isNew: isNew,
+        condition: condition,
       };
 
       const response = await fetch("/products", {
@@ -143,12 +143,8 @@ export default function App() {
     setSelectedBrand(event.target.value);
   };
 
-  const checkIsNew = () => {
-    setIsNew(!isNew);
-  };
-
   const validateForm = () => {
-    if (!name || !price || !selectedBrand || !selectedSection) {
+    if (!name || !price || !selectedBrand || !selectedSection || !condition) {
       return false;
     }
 
@@ -158,23 +154,23 @@ export default function App() {
   const clearForm = () => {
     setName("");
     setPrice("");
-    setIsNew(false);
+    setCondition("");
     setSelectedBrand("");
     setSelectedSection("");
   };
   
   return (
     <>
-      <header className="w-full h-[120px] flex flex-col justify-center bg-blue-600 shadow-md">
+      <header className="w-full h-[120px] flex flex-col justify-center bg-sky-600 shadow-md">
         <h1 className="text-[42px] text-white text-center font-bold uppercase tracking-[3px]">
           product registration
         </h1>
       </header>
 
-      <main className="bg-gray-50 min-h-screen py-10">
+      <main className="bg-blue-50 min-h-screen py-10">
         <section className="flex flex-col my-[60px] items-center">
           <article className="w-[90%] max-w-[600px] py-[40px] px-[30px] bg-white rounded-lg shadow-lg border border-gray-200">
-            <h2 className="text-[28px] text-orange-500 text-center font-semibold uppercase tracking-[2px] mb-6">
+            <h2 className="text-[28px] text-sky-500 text-center font-semibold uppercase tracking-[2px] mb-6">
               insert new product
             </h2>
             <form className="flex flex-col items-center gap-y-[22px]" onSubmit={e => e.preventDefault()}>
@@ -212,14 +208,22 @@ export default function App() {
                 options={brands}
                 onChange={onChangeBrand}
               />
-              <Checkbox
-                id="is-new-product-check"
-                name="is-new-product-check"
-                label="This product is new?"
-                value={isNew}
-                isChecked={isNew}
-                onChange={checkIsNew}
-              />
+              <div className="flex gap-x-6">
+                <Checkbox
+                  id="is-new-product-check"
+                  name="condition"
+                  label="New"
+                  isChecked={condition === "new"}
+                  onChange={() => setCondition("new")}
+                />
+                <Checkbox
+                  id="is-used-product-check"
+                  name="condition"
+                  label="Used"
+                  isChecked={condition === "used"}
+                  onChange={() => setCondition("used")}
+                />
+              </div>
               <Button
                 id="insert-product"
                 type="button"
@@ -232,7 +236,7 @@ export default function App() {
 
         <section>
           <article>
-            <h2 className="text-[28px] text-blue-600 text-center font-medium uppercase tracking-[2px] mb-8">
+            <h2 className="text-[28px] text-sky-500 text-center font-medium uppercase tracking-[2px] mb-8">
               list of the products
             </h2>
             <div className="flex flex-col gap-y-[60px] my-[40px] mx-[40px]">
